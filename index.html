@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Târgul de Crăciun din Belgia · cinci orașe, un bilet de tren</title>
+<meta name="description" content="Cinci târguri de Crăciun la mai puțin de o oră de tren unul de altul: Bruxelles, Gent, Bruges, Antwerpen și Liège. Date, prețuri și o seară planificată oră cu oră.">
+<meta name="theme-color" content="#0b1614">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TÂRGUL DE CRĂCIUN DIN BELGIA
+   Scena: o piață belgiană la 17:40. Nu mai e lumină de zi.
+   Singurele culori sunt ambra becurilor și verdele de sticlă
+   al molidului pe piatră udă.
+   ============================================================ */
+
+:root{
+  /* Suprafețe: noapte verde-ardezie, nu bleumarin */
+  --night-0: oklch(0.13 0.022 172);
+  --night-1: oklch(0.168 0.026 170);
+  --night-2: oklch(0.215 0.030 168);
+  --night-3: oklch(0.27 0.034 166);
+
+  /* Brand: molid */
+  --spruce:      oklch(0.40 0.087 160);
+  --spruce-deep: oklch(0.285 0.062 162);
+  --spruce-lit:  oklch(0.52 0.095 158);
+
+  /* Accent: lumina becurilor */
+  --lamp:     oklch(0.83 0.145 72);
+  --lamp-mid: oklch(0.72 0.135 66);
+  --lamp-deep:oklch(0.52 0.105 58);
+
+  /* Accent rece: patinoarul */
+  --ice:      oklch(0.87 0.062 198);
+  --ice-deep: oklch(0.58 0.055 205);
+
+  /* Cupru pentru globuri */
+  --copper: oklch(0.63 0.105 42);
+
+  /* Text */
+  --ink:   oklch(0.975 0.010 92);
+  --ink-2: oklch(0.845 0.016 100);
+  --ink-3: oklch(0.705 0.018 108);
+
+  --line:       oklch(0.30 0.022 168);
+  --line-strong:oklch(0.40 0.028 168);
+
+  --z-base:1; --z-scene:2; --z-content:10; --z-sticky:20;
+  --z-nav:30; --z-intro:60; --z-top:70;
+
+  --ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-out-expo:  cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-in-out:    cubic-bezier(0.65, 0.05, 0.36, 1);
+
+  --measure: 68ch;
+  --pad: clamp(1.25rem, 5vw, 5.5rem);
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+
+html{ -webkit-text-size-adjust:100%; }
+html.is-locked{ overflow:hidden; }
+
+body{
+  margin:0;
+  background:var(--night-0);
+  color:var(--ink);
+  font-family:"Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  font-size:clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  line-height:1.6;
+  font-feature-settings:"ss01","cv05";
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+h1,h2,h3{ margin:0; text-wrap:balance; }
+p{ margin:0; text-wrap:pretty; }
+a{ color:inherit; }
+
+.display{
+  font-family:"Instrument Serif", Georgia, "Times New Roman", serif;
+  font-weight:400;
+  letter-spacing:-0.022em;
+  line-height:0.98;
+}
+.mono{
+  font-family:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-0.01em;
+}
+.tnum{ font-variant-numeric:tabular-nums; }
+
+:focus-visible{
+  outline:2px solid var(--lamp);
+  outline-offset:3px;
+  border-radius:3px;
+}
+
+.sr{
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
+}
+
+.skip-link{
+  position:absolute; left:0.75rem; top:-4rem;
+  z-index:var(--z-top);
+  background:var(--lamp); color:var(--night-0);
+  padding:0.6rem 1rem; border-radius:8px; font-weight:600;
+  transition:top 160ms var(--ease-out-quart);
+}
+.skip-link:focus{ top:0.75rem; }
+
+/* ---------- Zăpadă ---------- */
+#snow{
+  position:fixed; inset:-10% 0 0 0; z-index:var(--z-base);
+  pointer-events:none; overflow:hidden;
+}
+.flake{
+  position:absolute; top:-6vh;
+  border-radius:50%;
+  background:var(--ink-2);
+  will-change:transform;
+  animation-name:fall;
+  animation-timing-function:linear;
+  animation-iteration-count:infinite;
+}
+@keyframes fall{
+  from{ transform:translate3d(0,-10vh,0); }
+  to  { transform:translate3d(var(--dx,2vw),118vh,0); }
+}
+
+/* ---------- Introducere ---------- */
+#intro{
+  position:fixed; inset:0; z-index:var(--z-intro);
+  background-color:var(--night-0);
+  background-image:
+    radial-gradient(130% 95% at 50% 88%, oklch(0.20 0.030 168) 0%, oklch(0.13 0.022 172) 58%, oklch(0.095 0.018 174) 100%);
+  display:none;
+  opacity:1;
+  transition:opacity 900ms var(--ease-in-out);
+}
+html.js #intro{ display:block; }
+#intro.is-gone{ opacity:0; pointer-events:none; }
+#intro-svg{ width:100%; height:100%; display:block; }
+
+.intro-skip{
+  position:absolute; right:clamp(1rem,3vw,2.25rem); bottom:clamp(1rem,3vw,2.25rem);
+  z-index:2;
+  display:inline-flex; align-items:center; gap:0.5rem;
+  background:transparent; color:var(--ink-2);
+  border:1px solid var(--line-strong);
+  border-radius:999px;
+  padding:0.55rem 1.05rem;
+  font:inherit; font-size:0.875rem; font-weight:500;
+  cursor:pointer;
+  transition:color 200ms, border-color 200ms, background-color 200ms;
+}
+.intro-skip:hover{ color:var(--night-0); background:var(--lamp); border-color:var(--lamp); }
+.intro-skip svg{ width:0.85em; height:0.85em; }
+
+.intro-caption{
+  position:absolute; left:50%; top:clamp(1.5rem, 7vh, 3.5rem);
+  transform:translateX(-50%);
+  z-index:2;
+  font-size:clamp(0.75rem,2.6vw,0.875rem);
+  letter-spacing:0.14em; text-transform:uppercase;
+  color:var(--ink-3);
+  opacity:0; transition:opacity 500ms var(--ease-in-out);
+  white-space:nowrap;
+}
+.intro-caption.on{ opacity:1; }
+
+/* ---------- Navigație ---------- */
+.nav{
+  position:fixed; top:0; left:0; right:0; z-index:var(--z-nav);
+  display:flex; align-items:center; justify-content:space-between;
+  gap:1rem;
+  padding:1rem var(--pad);
+  transition:background-color 300ms var(--ease-in-out), border-color 300ms;
+  border-bottom:1px solid transparent;
+}
+.nav.scrolled{
+  background:oklch(0.13 0.022 172 / 0.9);
+  backdrop-filter:blur(10px);
+  border-bottom-color:var(--line);
+}
+.nav-mark{
+  display:flex; align-items:baseline; gap:0.55rem;
+  font-weight:600; font-size:0.9375rem; letter-spacing:-0.01em;
+  text-decoration:none;
+}
+.nav-mark b{ color:var(--lamp); font-weight:600; }
+.nav-mark span{ color:var(--ink-3); font-weight:400; }
+.nav-links{ display:flex; gap:clamp(0.75rem,2vw,1.75rem); align-items:center; }
+.nav-links a{
+  text-decoration:none; font-size:0.9rem; color:var(--ink-2); font-weight:500;
+  transition:color 180ms;
+}
+.nav-links a:hover{ color:var(--lamp); }
+.nav-mark b{ white-space:nowrap; }
+.nav-mark span{ white-space:nowrap; }
+@media (max-width:760px){
+  .nav-links a.hide-sm{ display:none; }
+  .nav-mark span{ display:none; }
+  .nav{ padding-block:0.8rem; }
+}
+@media (max-width:430px){
+  .nav-mark b{ font-size:0.8125rem; }
+  .nav-links a{ font-size:0.8125rem; }
+}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;
+  min-height:100svh;
+  display:grid;
+  align-content:end;
+  padding:7rem var(--pad) clamp(2.5rem,7vh,5rem);
+  overflow:hidden;
+  isolation:isolate;
+}
+.hero-scene{
+  position:absolute; inset:0; z-index:-2;
+  pointer-events:none;
+}
+.hero-scene svg{ width:100%; height:100%; display:block; }
+.hero-veil{
+  position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:
+    linear-gradient(to right,
+      oklch(0.13 0.022 172 / 0.90) 0%,
+      oklch(0.13 0.022 172 / 0.52) 40%,
+      transparent 72%),
+    linear-gradient(to bottom,
+      oklch(0.13 0.022 172 / 0.88) 0%,
+      oklch(0.13 0.022 172 / 0.10) 16%,
+      transparent 24%),
+    linear-gradient(to top,
+      oklch(0.13 0.022 172 / 0.96) 0%,
+      oklch(0.13 0.022 172 / 0.76) 28%,
+      oklch(0.13 0.022 172 / 0.16) 60%,
+      transparent 100%);
+}
+
+@media (max-width:780px){
+  .hero-veil{
+    background:
+      linear-gradient(to bottom,
+        oklch(0.13 0.022 172 / 0.90) 0%,
+        oklch(0.13 0.022 172 / 0.42) 22%,
+        oklch(0.13 0.022 172 / 0.58) 55%,
+        oklch(0.13 0.022 172 / 0.95) 100%);
+  }
+}
+.hero-inner{ max-width:min(100%, 54rem); position:relative; }
+.hero-eyebrow{
+  display:inline-flex; align-items:center; gap:0.65rem;
+  font-size:0.8125rem; font-weight:500; color:var(--ink-2);
+  border:1px solid var(--line-strong);
+  border-radius:999px;
+  padding:0.4rem 0.9rem 0.4rem 0.65rem;
+  margin-bottom:clamp(1.25rem,3vh,2rem);
+}
+.pip{
+  width:0.5rem; height:0.5rem; border-radius:50%;
+  background:var(--lamp);
+  box-shadow:0 0 0 0 oklch(0.83 0.145 72 / 0.5);
+  animation:pulse 2.8s var(--ease-in-out) infinite;
+}
+@keyframes pulse{
+  0%,100%{ box-shadow:0 0 0 0 oklch(0.83 0.145 72 / 0.45); }
+  50%    { box-shadow:0 0 0 7px oklch(0.83 0.145 72 / 0); }
+}
+
+.hero h1{
+  font-size:clamp(2.9rem, 1.2rem + 7.6vw, 5.75rem);
+  letter-spacing:-0.028em;
+  margin-bottom:clamp(1rem,2.5vh,1.75rem);
+}
+.hero h1 i{
+  font-style:italic;
+  color:var(--lamp);
+}
+.hero-lead{
+  font-size:clamp(1.0625rem, 1rem + 0.5vw, 1.3125rem);
+  color:var(--ink-2);
+  max-width:46ch;
+  line-height:1.5;
+}
+.hero-actions{
+  display:flex; flex-wrap:wrap; gap:0.75rem;
+  margin-top:clamp(1.5rem,4vh,2.5rem);
+}
+
+.btn{
+  display:inline-flex; align-items:center; gap:0.6rem;
+  font:inherit; font-weight:600; font-size:0.9375rem;
+  padding:0.85rem 1.4rem;
+  border-radius:10px;
+  text-decoration:none;
+  cursor:pointer;
+  border:1px solid transparent;
+  transition:transform 200ms var(--ease-out-quart), background-color 200ms, color 200ms, border-color 200ms;
+}
+.btn:active{ transform:translateY(1px); }
+.btn-primary{ background:var(--lamp); color:oklch(0.16 0.03 70); }
+.btn-primary:hover{ background:oklch(0.89 0.15 76); }
+.btn-ghost{ border-color:var(--line-strong); color:var(--ink); }
+.btn-ghost:hover{ border-color:var(--lamp); color:var(--lamp); }
+.btn svg{ width:1em; height:1em; }
+
+/* bandă de fapte */
+.facts{
+  display:flex; flex-wrap:wrap;
+  gap:0 clamp(1.5rem,4vw,3.5rem);
+  margin-top:clamp(2rem,6vh,3.5rem);
+  padding-top:1.5rem;
+  border-top:1px solid var(--line);
+}
+@media (max-width:620px){
+  .facts{ display:grid; grid-template-columns:1fr 1fr; gap:1.1rem 1.25rem; }
+}
+.fact{ padding-block:0.4rem; min-width:0; }
+.fact dt{
+  font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase;
+  color:var(--ink-3); margin-bottom:0.3rem;
+}
+.fact dd{ margin:0; font-size:1rem; font-weight:600; letter-spacing:-0.01em; }
+@media (max-width:620px){ .fact dd{ font-size:0.9375rem; } }
+.fact dd em{ font-style:normal; color:var(--lamp); }
+
+/* ---------- Secțiuni ---------- */
+.section{ padding-block:clamp(4.5rem,12vh,9rem); position:relative; }
+.wrap{ padding-inline:var(--pad); max-width:84rem; margin-inline:auto; }
+
+.s-head{ max-width:var(--measure); }
+.s-head h2{
+  font-size:clamp(2rem, 1.1rem + 3.6vw, 3.5rem);
+  letter-spacing:-0.025em;
+  margin-bottom:1rem;
+}
+.s-head p{ color:var(--ink-2); font-size:clamp(1rem,0.97rem + 0.3vw,1.125rem); }
+
+.thesis{
+  background:var(--night-1);
+  border-block:1px solid var(--line);
+}
+
+/* ---------- Harta feroviară ---------- */
+.rail{ margin-top:clamp(2.5rem,7vh,4rem); }
+.rail-track{
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:0.5rem;
+}
+.rail-track::before{
+  content:"";
+  position:absolute; left:0; right:0; top:0.6875rem;
+  height:1px; background:var(--line-strong);
+}
+.stop{
+  position:relative;
+  display:flex; flex-direction:column; align-items:flex-start; gap:0.75rem;
+  background:none; border:0; padding:0 0 0.5rem; margin:0;
+  font:inherit; color:var(--ink-3); text-align:left;
+  cursor:pointer;
+  transition:color 200ms;
+}
+.stop:hover{ color:var(--ink-2); }
+.stop-dot{
+  position:relative;
+  width:1.375rem; height:1.375rem; border-radius:50%;
+  background:var(--night-1);
+  border:1px solid var(--line-strong);
+  display:grid; place-items:center;
+  transition:border-color 220ms, background-color 220ms;
+}
+.thesis .stop-dot{ background:var(--night-1); }
+.stop-dot::after{
+  content:""; width:0.4375rem; height:0.4375rem; border-radius:50%;
+  background:var(--line-strong);
+  transition:background-color 220ms, transform 300ms var(--ease-out-expo);
+}
+.stop[aria-selected="true"]{ color:var(--ink); }
+.stop[aria-selected="true"] .stop-dot{ border-color:var(--lamp); }
+.stop[aria-selected="true"] .stop-dot::after{
+  background:var(--lamp); transform:scale(1.3);
+  box-shadow:0 0 12px 2px oklch(0.83 0.145 72 / 0.55);
+}
+.stop-name{
+  font-weight:600; font-size:clamp(0.8125rem,2.2vw,1rem); letter-spacing:-0.01em;
+  color:inherit;
+}
+.stop-time{ font-size:0.75rem; color:inherit; opacity:0.8; }
+@media (max-width:620px){
+  .rail-track{ grid-template-columns:repeat(5,1fr); gap:0.25rem; }
+  .stop-time{ display:none; }
+}
+
+.rail-panel{
+  margin-top:clamp(1.75rem,4vh,2.5rem);
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--night-0);
+  padding:clamp(1.5rem,4vw,2.75rem);
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr);
+  gap:clamp(1.5rem,4vw,3rem);
+}
+@media (max-width:860px){ .rail-panel{ grid-template-columns:1fr; } }
+.rail-panel h3{
+  font-family:"Instrument Serif", Georgia, serif;
+  font-weight:400; letter-spacing:-0.02em;
+  font-size:clamp(1.75rem,1.2rem + 2vw,2.75rem);
+  line-height:1.02;
+  margin-bottom:0.35rem;
+}
+.rail-sub{
+  color:var(--lamp); font-size:0.875rem; font-weight:500;
+  letter-spacing:0.02em; margin-bottom:1.1rem;
+}
+.rail-body{ color:var(--ink-2); max-width:46ch; }
+.rail-list{ list-style:none; margin:1.25rem 0 0; padding:0; display:grid; gap:0.6rem; }
+.rail-list li{
+  display:grid; grid-template-columns:auto 1fr; gap:0.7rem;
+  font-size:0.9375rem; color:var(--ink-2);
+}
+.rail-list svg{ width:1.05em; height:1.05em; margin-top:0.35em; color:var(--lamp); flex:none; }
+.rail-meta{ display:grid; gap:0; align-content:start; }
+.rail-meta div{
+  display:flex; justify-content:space-between; align-items:baseline; gap:1rem;
+  padding:0.7rem 0;
+  border-bottom:1px solid var(--line);
+  font-size:0.9375rem;
+}
+.rail-meta div:first-child{ border-top:1px solid var(--line); }
+.rail-meta dt{ color:var(--ink-3); font-size:0.8125rem; }
+.rail-meta dd{ margin:0; font-weight:600; text-align:right; }
+.rail-fade{ animation:swapIn 420ms var(--ease-out-quart); }
+@keyframes swapIn{
+  from{ opacity:0; transform:translateY(7px); }
+  to{ opacity:1; transform:none; }
+}
+
+/* ---------- Mozaic "ce faci acolo" ---------- */
+.mosaic{
+  margin-top:clamp(2.5rem,7vh,4rem);
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:clamp(0.75rem,1.6vw,1.25rem);
+}
+.tile{
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:clamp(1.25rem,2.6vw,2rem);
+  display:flex; flex-direction:column; gap:0.75rem;
+  min-width:0;
+}
+.tile h3{
+  font-size:clamp(1.125rem,1rem + 0.7vw,1.5rem);
+  letter-spacing:-0.018em; line-height:1.15;
+}
+.tile p{ color:var(--ink-2); font-size:0.9375rem; }
+.tile .big{
+  font-family:"Instrument Serif", Georgia, serif;
+  font-size:clamp(2.75rem,2rem + 4vw,4.5rem);
+  line-height:0.9; letter-spacing:-0.03em;
+  color:var(--lamp);
+}
+.tile .unit{ font-size:0.35em; letter-spacing:0; color:var(--ink-2); }
+.t-7{ grid-column:span 7; }
+.t-5{ grid-column:span 5; }
+.t-lit{
+  background:var(--spruce-deep);
+  border-color:oklch(0.38 0.07 160);
+}
+.t-ice{ background:var(--night-1); }
+.t-ice .big{ color:var(--ice); }
+.t-flat{ background:var(--night-1); }
+@media (max-width:900px){
+  .t-7,.t-5{ grid-column:span 12; }
+}
+
+.tile-note{
+  margin-top:auto;
+  font-size:0.8125rem; color:var(--ink-3);
+  padding-top:0.75rem; border-top:1px solid var(--line);
+}
+.t-lit .tile-note{ border-top-color:oklch(0.42 0.07 160); color:oklch(0.80 0.03 150); }
+.t-lit p{ color:oklch(0.88 0.025 150); }
+
+/* ---------- Lista de mâncare ---------- */
+.menu{ margin-top:clamp(2.5rem,7vh,4rem); border-top:1px solid var(--line-strong); }
+.dish{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:baseline;
+  gap:0.5rem clamp(1rem,3vw,2.5rem);
+  padding:clamp(1rem,2.5vh,1.6rem) 0;
+  border-bottom:1px solid var(--line);
+  transition:background-color 220ms;
+}
+.dish:hover{ background:oklch(0.168 0.026 170 / 0.6); }
+.dish-name{
+  font-family:"Instrument Serif", Georgia, serif;
+  font-size:clamp(1.375rem,1.1rem + 1.4vw,2.125rem);
+  letter-spacing:-0.02em; line-height:1.05;
+}
+.dish-name small{
+  display:block; margin-top:0.3rem;
+  font-family:"Inter Tight", sans-serif;
+  font-size:0.8125rem; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--ink-3);
+}
+.dish-price{ font-size:1rem; font-weight:500; color:var(--lamp); white-space:nowrap; }
+.dish-desc{
+  grid-column:1 / -1;
+  color:var(--ink-2); font-size:0.9375rem; max-width:62ch;
+}
+
+/* ---------- Programul serii ---------- */
+.evening{ background:var(--night-1); border-block:1px solid var(--line); }
+.slots{
+  margin-top:clamp(2.5rem,7vh,4rem);
+  display:grid; gap:0;
+  counter-reset:none;
+}
+.slot{
+  display:grid;
+  grid-template-columns:5.5rem 1px minmax(0,1fr);
+  gap:0 clamp(1rem,3vw,2.25rem);
+  padding:clamp(1rem,2.4vh,1.5rem) 0;
+  position:relative;
+}
+.slot-time{
+  font-size:0.9375rem; font-weight:500; color:var(--lamp);
+  padding-top:0.1rem;
+}
+.slot-rule{ background:var(--line); position:relative; }
+.slot-rule::before{
+  content:""; position:absolute; left:50%; top:0.55rem;
+  width:0.4375rem; height:0.4375rem; margin-left:-0.21875rem;
+  border-radius:50%; background:var(--line-strong);
+  transition:background-color 300ms, box-shadow 300ms;
+}
+.slot:hover .slot-rule::before{
+  background:var(--lamp);
+  box-shadow:0 0 10px 2px oklch(0.83 0.145 72 / 0.5);
+}
+.slot h3{ font-size:1.0625rem; letter-spacing:-0.012em; margin-bottom:0.3rem; }
+.slot p{ color:var(--ink-2); font-size:0.9375rem; max-width:56ch; }
+@media (max-width:560px){
+  .slot{ grid-template-columns:4.25rem 1px minmax(0,1fr); }
+}
+
+/* ---------- Practic ---------- */
+.practical{
+  margin-top:clamp(2.5rem,7vh,4rem);
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));
+  gap:clamp(1.25rem,3vw,2.5rem);
+}
+.pitem h3{
+  font-size:0.8125rem; letter-spacing:0.1em; text-transform:uppercase;
+  color:var(--lamp); margin-bottom:0.6rem;
+}
+.pitem p{ color:var(--ink-2); font-size:0.9375rem; }
+.pitem p + p{ margin-top:0.5rem; }
+
+/* ---------- Final ---------- */
+.closing{
+  text-align:left;
+  background:
+    radial-gradient(90% 120% at 15% 110%, oklch(0.26 0.055 164) 0%, transparent 62%),
+    var(--night-0);
+  border-top:1px solid var(--line);
+}
+.closing h2{
+  font-size:clamp(2.25rem,1.2rem + 5vw,4.5rem);
+  letter-spacing:-0.03em;
+  max-width:24ch;
+  margin-bottom:1.25rem;
+}
+.closing p{ color:var(--ink-2); max-width:48ch; font-size:clamp(1rem,0.97rem + 0.4vw,1.1875rem); }
+.count{
+  display:flex; flex-wrap:wrap; gap:clamp(1.5rem,4vw,3rem);
+  margin:clamp(2rem,5vh,3rem) 0;
+  padding-block:1.5rem;
+  border-block:1px solid var(--line);
+}
+.count div{ min-width:7rem; }
+.count b{
+  display:block;
+  font-family:"Instrument Serif", Georgia, serif;
+  font-weight:400;
+  font-size:clamp(2.25rem,1.5rem + 3vw,3.5rem);
+  line-height:1; letter-spacing:-0.03em;
+  color:var(--lamp);
+}
+.count span{ font-size:0.8125rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-3); }
+
+footer{
+  padding:clamp(2.5rem,6vh,4rem) var(--pad);
+  border-top:1px solid var(--line);
+  color:var(--ink-3); font-size:0.8125rem;
+  display:flex; flex-wrap:wrap; gap:1rem 2rem; justify-content:space-between;
+}
+footer p{ max-width:60ch; }
+footer a{ color:var(--ink-2); text-decoration:underline; text-decoration-color:var(--line-strong); text-underline-offset:3px; }
+footer a:hover{ color:var(--lamp); }
+
+/* ---------- Apariții la scroll (pornesc vizibile) ---------- */
+html.js-reveal .reveal{
+  opacity:0;
+  transform:translateY(18px);
+  transition:opacity 700ms var(--ease-out-quart), transform 700ms var(--ease-out-quart);
+}
+html.js-reveal .reveal.in{ opacity:1; transform:none; }
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:0.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:0.001ms !important;
+  }
+  html.js-reveal .reveal{ opacity:1; transform:none; }
+  #snow{ display:none; }
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.className += " js";</script>
+
+<a class="skip-link" href="#continut">Sari la conținut</a>
+
+<div id="snow" aria-hidden="true"></div>
+
+<!-- Rezervorul comun de gradienți, folosit de ambele scene -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute" focusable="false">
+  <defs>
+    <linearGradient id="g-bough" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="oklch(0.47 0.092 158)"/>
+      <stop offset="100%" stop-color="oklch(0.255 0.055 163)"/>
+    </linearGradient>
+    <linearGradient id="g-trunk" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%"  stop-color="oklch(0.30 0.045 52)"/>
+      <stop offset="55%" stop-color="oklch(0.38 0.055 48)"/>
+      <stop offset="100%" stop-color="oklch(0.24 0.038 50)"/>
+    </linearGradient>
+    <radialGradient id="g-halo-lamp">
+      <stop offset="0%"   stop-color="oklch(0.88 0.15 74)" stop-opacity="0.75"/>
+      <stop offset="45%"  stop-color="oklch(0.80 0.145 70)" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="oklch(0.75 0.14 68)" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g-halo-wide">
+      <stop offset="0%"   stop-color="oklch(0.78 0.13 70)" stop-opacity="0.34"/>
+      <stop offset="60%"  stop-color="oklch(0.60 0.10 66)" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="oklch(0.50 0.08 64)" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g-halo-ice">
+      <stop offset="0%"   stop-color="oklch(0.90 0.07 198)" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="oklch(0.80 0.06 200)" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g-ground">
+      <stop offset="0%"   stop-color="oklch(0.30 0.035 168)"/>
+      <stop offset="100%" stop-color="oklch(0.145 0.022 172)"/>
+    </radialGradient>
+    <linearGradient id="g-tinsel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%"   stop-color="oklch(0.70 0.11 66)" stop-opacity="0.35"/>
+      <stop offset="45%"  stop-color="oklch(0.92 0.13 80)" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="oklch(0.70 0.11 66)" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="g-plaza" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0%"   stop-color="oklch(0.255 0.028 170)"/>
+      <stop offset="100%" stop-color="oklch(0.185 0.024 172)"/>
+    </linearGradient>
+    <linearGradient id="g-roof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="oklch(0.235 0.026 170)"/>
+      <stop offset="100%" stop-color="oklch(0.165 0.022 172)"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- =================== INTRODUCERE =================== -->
+<div id="intro" role="img" aria-label="Animație: un pom de Crăciun se construiește, apoi camera urcă deasupra târgului de Crăciun.">
+  <svg id="intro-svg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" focusable="false"></svg>
+  <p class="intro-caption" id="intro-caption"></p>
+  <button class="intro-skip" id="skip" type="button">
+    Sari peste
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <path d="M3 3l6 5-6 5M12 3v10"/>
+    </svg>
+  </button>
+</div>
+
+<!-- =================== NAVIGAȚIE =================== -->
+<header class="nav" id="nav">
+  <a class="nav-mark" href="#top">
+    <b>Târgul de Crăciun</b><span>Belgia 2026</span>
+  </a>
+  <nav class="nav-links" aria-label="Secțiuni">
+    <a href="#orase">Cele cinci orașe</a>
+    <a href="#mancare" class="hide-sm">Ce mănânci</a>
+    <a href="#seara" class="hide-sm">Seara perfectă</a>
+    <a href="#practic">Practic</a>
+  </nav>
+</header>
+
+<main id="continut">
+
+<!-- =================== HERO =================== -->
+<section class="hero" id="top">
+  <div class="hero-scene" aria-hidden="true"><svg id="hero-svg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" focusable="false"></svg></div>
+  <div class="hero-veil" aria-hidden="true"></div>
+
+  <div class="hero-inner">
+    <p class="hero-eyebrow"><span class="pip" aria-hidden="true"></span> <span id="live-line">Deschis acum</span></p>
+    <h1 class="display">Cinci târguri de Crăciun. <i>Un bilet de tren.</i></h1>
+    <p class="hero-lead">
+      Belgia e o țară pe care o traversezi cu trenul într-o dimineață. Așa că târgurile din
+      Bruxelles, Gent, Bruges, Antwerpen și Liège nu sunt cinci excursii, ci cinci seri dintr-un
+      singur concediu, la 26 până la 60 de minute una de alta.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#orase">
+        Vezi cele cinci orașe
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+      </a>
+      <a class="btn btn-ghost" href="#seara">Seara perfectă, oră cu oră</a>
+    </div>
+
+    <dl class="facts">
+      <div class="fact"><dt>Sezonul</dt><dd><span class="tnum">20 nov 2026</span> &rsaquo; <span class="tnum">3 ian 2027</span></dd></div>
+      <div class="fact"><dt>Doar în Bruxelles</dt><dd><em>238</em> de chalet-uri</dd></div>
+      <div class="fact"><dt>Intrarea în târg</dt><dd><em>Liberă</em>, în toate cele cinci</dd></div>
+      <div class="fact"><dt>Cel mai vechi</dt><dd>Liège, ediția <em>39</em></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- =================== TEZA: CELE CINCI ORAȘE =================== -->
+<section class="section thesis" id="orase">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <h2 class="display">O țară cât un bilet dus-întors</h2>
+      <p>
+        Din Bruxelles-Central ajungi la Gent în 26 de minute, la Antwerpen în 45, la Bruges și la
+        Liège în aproximativ o oră. Între 4 și 30 decembrie toate cele cinci târguri sunt deschise
+        în același timp, așa că un weekend lung îți încape trei orașe fără să schimbi hotelul.
+        Apasă pe o oprire.
+      </p>
+    </div>
+
+    <div class="rail reveal">
+      <div class="rail-track" role="tablist" aria-label="Orașele cu târg de Crăciun" id="rail-track"></div>
+      <div class="rail-panel" id="rail-panel"></div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== CE FACI ACOLO =================== -->
+<section class="section" id="atractii">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <h2 class="display">De ce e distractiv, concret</h2>
+      <p>
+        Nu e vorba de „atmosferă”. Sunt lucruri care se întâmplă la o oră anume, pe o piață anume,
+        și care costă cât o cafea bună.
+      </p>
+    </div>
+
+    <div class="mosaic">
+      <article class="tile t-7 t-lit reveal">
+        <h3>Grand-Place, de la ora 17:00</h3>
+        <p>
+          Cea mai frumoasă piață din Europa are o fațadă de primărie gotică înaltă de 96 de metri
+          și, în decembrie, un spectacol de lumini și muzică proiectat pe ea. Intri gratis, stai în
+          mijloc, te uiți în sus. Restul târgului se întinde de acolo pe cinci piețe, până la
+          Marché aux Poissons.
+        </p>
+        <p class="tile-note">Bruxelles, 27 noiembrie 2026 &rsaquo; 3 ianuarie 2027, zilnic 12:00 la 22:00.</p>
+      </article>
+
+      <article class="tile t-5 reveal">
+        <h3>Roata mare de la Vismet</h3>
+        <p class="big">55<span class="unit">m</span></p>
+        <p>
+          42 de cabine, una accesibilă pentru scaun cu rotile, și vederea de sus peste tot centrul
+          luminat. 10 € pentru adulți, 6 € pentru copiii sub 12 ani. Mergi la asfințit, pe la 16:40,
+          când orașul se aprinde în timp ce tu urci.
+        </p>
+        <p class="tile-note">O tură durează câteva minute. Coada e cea care durează.</p>
+      </article>
+
+      <article class="tile t-5 t-ice reveal">
+        <h3>Patru patinoare, patru prețuri</h3>
+        <p class="big">8&nbsp;€<span class="unit">de la</span></p>
+        <p>
+          Liège are patinoar în place de la Cathédrale, de la 8 € cu patinele incluse pentru două ore,
+          deschis până pe 2 ianuarie. Bruges patinează în Koning Albert I-park, 9 € intrarea. Gent
+          are gheață chiar sub Stadshal, în centru. Bruxelles ține patinoarul și terenul de curling
+          în place De Brouckère, 12:00 la 22:00.
+        </p>
+        <p class="tile-note">Nu e recomandat copiilor sub 6 ani la Bruxelles. Șosete groase, nu două pare.</p>
+      </article>
+
+      <article class="tile t-7 t-flat reveal">
+        <h3>Noutatea din 2026</h3>
+        <p>
+          La place de la Bourse se instalează un sat basc și bearnez: brânzeturi de munte, piment
+          d'Espelette, vin cald de la celălalt capăt al Europei. Belgia invită în fiecare an o
+          regiune, iar anul acesta e rândul Pirineilor.
+        </p>
+        <p class="tile-note">Place de la Bourse, pe toată durata târgului.</p>
+      </article>
+
+      <article class="tile t-7 t-flat reveal">
+        <h3>Luminile rămân după ce pleacă târgul</h3>
+        <p>
+          La Bruges, Wintergloed continuă până pe 14 februarie 2027, mult după ce chalet-urile se
+          strâng pe 3 ianuarie. Dacă vrei orașul fără aglomerație, vino în ianuarie: ai luminile
+          și canalele doar pentru tine.
+        </p>
+        <p class="tile-note">Bruges, 20 noiembrie 2026 &rsaquo; 14 februarie 2027.</p>
+      </article>
+
+      <article class="tile t-5 t-flat reveal">
+        <h3>Gent nu se culcă</h3>
+        <p>
+          Peste 150 de chalet-uri pe șapte piețe, iar în majoritatea serilor târgul ține până la
+          miezul nopții. Castelul Gravensteen are propriul program de iarnă, din 4 decembrie.
+        </p>
+        <p class="tile-note">Gent, 3 decembrie 2026 &rsaquo; 3 ianuarie 2027.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =================== MÂNCARE =================== -->
+<section class="section evening" id="mancare">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <h2 class="display">Ce mănânci, în ordinea corectă</h2>
+      <p>
+        Regula belgiană: ceva fierbinte în mână tot timpul. Prețurile sunt orientative, verificate
+        în decembrie 2026, și variază de la o piață la alta.
+      </p>
+    </div>
+
+    <div class="menu reveal">
+      <article class="dish">
+        <p class="dish-name">Vin fiert <small>Glühwein / Vin chaud</small></p>
+        <p class="dish-price mono">4 la 5 € + 2 € paharul</p>
+        <p class="dish-desc">
+          Cei 2 € sunt garanția pentru pahar și îi primești înapoi când îl returnezi. Mulți turiști
+          îi uită acolo. Primele trei minute paharul e prea fierbinte ca să îl ții, apoi devine
+          exact ceea ce îți trebuie.
+        </p>
+      </article>
+
+      <article class="dish">
+        <p class="dish-name">Gofre de Liège <small>Gaufre de Liège</small></p>
+        <p class="dish-price mono">3 la 5 €</p>
+        <p class="dish-desc">
+          Nu seamănă cu gofra din mall. Aluatul e cu drojdie și cu bucăți de zahăr perlat care se
+          caramelizează pe fier. Se mănâncă simplă, în mână, fără frișcă. Cea cu ciocolată pe
+          deasupra e pentru poze.
+        </p>
+      </article>
+
+      <article class="dish">
+        <p class="dish-name">Croustillons <small>Smoutebollen / gogoși mici</small></p>
+        <p class="dish-price mono">4 €</p>
+        <p class="dish-desc">
+          Un cornet de gogoși sferice prăjite, îngropate în zahăr pudră. Imposibil de mâncat
+          elegant și imposibil de refuzat. Cumperi un cornet pentru două persoane și tot o să vă certați.
+        </p>
+      </article>
+
+      <article class="dish">
+        <p class="dish-name">Frites <small>Friterie, sos la alegere</small></p>
+        <p class="dish-price mono">3,50 la 5 €</p>
+        <p class="dish-desc">
+          Prăjite de două ori, groase, servite în cornet de hârtie. Cere andalouse sau samouraï,
+          nu ketchup. În Belgia sosul se plătește separat și merită.
+        </p>
+      </article>
+
+      <article class="dish">
+        <p class="dish-name">Bere de iarnă <small>Bière de Noël</small></p>
+        <p class="dish-price mono">4 la 6 €</p>
+        <p class="dish-desc">
+          Berile de sezon belgiene au 8 până la 10 grade și gust de condimente și fructe uscate.
+          Una e o seară plăcută. Două sunt o decizie. Pavilioanele de bere din târg au scaune și
+          încălzire, ceea ce contează la minus două grade.
+        </p>
+      </article>
+
+      <article class="dish">
+        <p class="dish-name">Jenever cald <small>Genièvre</small></p>
+        <p class="dish-price mono">4 €</p>
+        <p class="dish-desc">
+          Rachiul local de ienupăr, servit cald cu vanilie sau cu cireșe. Se bea dintr-un pahar mic,
+          din doi timpi, și te încălzește de la degete în sus. Alternativa flamandă la vinul fiert.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =================== SEARA PERFECTĂ =================== -->
+<section class="section" id="seara">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <h2 class="display">O seară, de la tren la tren</h2>
+      <p>
+        Bruxelles-Central e la cinci minute de mers pe jos de Grand-Place, deci ieși din gară direct
+        în târg. Ăsta e traseul care funcționează, testat pe ora la care se aprind luminile.
+      </p>
+    </div>
+
+    <div class="slots reveal">
+      <article class="slot">
+        <p class="slot-time mono">16:30</p><div class="slot-rule" aria-hidden="true"></div>
+        <div><h3>Cobori la Bruxelles-Central</h3><p>Încă e lumină, dar nu pentru mult timp. Lasă bagajul și mergi spre Grand-Place pe Rue des Halles.</p></div>
+      </article>
+      <article class="slot">
+        <p class="slot-time mono">16:45</p><div class="slot-rule" aria-hidden="true"></div>
+        <div><h3>Roata mare, în timp ce se lasă seara</h3><p>Urci la 55 de metri exact când se aprind luminile orașului. Singurul moment al zilei în care vezi și clădirile și becurile.</p></div>
+      </article>
+      <article class="slot">
+        <p class="slot-time mono">17:30</p><div class="slot-rule" aria-hidden="true"></div>
+        <div><h3>Spectacolul de lumini pe primărie</h3><p>Te așezi în mijlocul Grand-Place, cu gâtul pe spate. Se repetă din oră în oră, deci dacă îl ratezi nu e o tragedie.</p></div>
+      </article>
+      <article class="slot">
+        <p class="slot-time mono">18:10</p><div class="slot-rule" aria-hidden="true"></div>
+        <div><h3>Primul vin fiert, la Sainte-Catherine</h3><p>Partea cu artizani și mâncare a târgului. Aici prinzi și cele mai bune croustillons, lângă biserică.</p></div>
+      </article>
+      <article class="slot">
+        <p class="slot-time mono">19:15</p><div class="slot-rule" aria-hidden="true"></div>
+        <div><h3>Patinoar sau curling la De Brouckère</h3><p>Curling-ul e varianta pentru cei care nu vor să cadă în fața a 200 de oameni. Deschis până la 22:00.</p></div>
+      </article>
+      <article class="slot">
+        <p class="slot-time mono">20:30</p><div class="slot-rule" aria-hidden="true"></div>
+        <div><h3>Frites și o bere de iarnă, pe scaun</h3><p>Pauza obligatorie. Picioarele îți spun deja că ai mers șapte kilometri pe pietre.</p></div>
+      </article>
+      <article class="slot">
+        <p class="slot-time mono">21:40</p><div class="slot-rule" aria-hidden="true"></div>
+        <div><h3>Gofra de drum</h3><p>Pe Rue au Beurre, spre gară. Se mănâncă din mers, pentru că așa e corect.</p></div>
+      </article>
+      <article class="slot">
+        <p class="slot-time mono">22:10</p><div class="slot-rule" aria-hidden="true"></div>
+        <div><h3>Trenul spre Gent, 26 de minute</h3><p>Ajungi la timp pentru ultimele ore din Gentse Winterfeesten, care ține până la miezul nopții. Asta e partea pe care nu o poți face în nicio altă țară.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =================== PRACTIC =================== -->
+<section class="section evening" id="practic">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <h2 class="display">Cele opt lucruri care contează</h2>
+      <p>Informațiile care îți schimbă seara, nu cele care umplu un ghid.</p>
+    </div>
+
+    <div class="practical reveal">
+      <div class="pitem"><h3>Intrarea</h3><p>Liberă în toate cele cinci târguri. Plătești doar ce consumi și atracțiile: roata, patinoarul, caruselele.</p></div>
+      <div class="pitem"><h3>Trenul</h3><p>Toate cele cinci orașe sunt legate direct cu trenul. Un bilet de weekend costă semnificativ mai puțin, iar gările sunt la câteva minute de piețele centrale.</p></div>
+      <div class="pitem"><h3>Când să nu mergi</h3><p>Sâmbătă între 16:00 și 21:00 e cel mai aglomerat moment al sezonului. Marți și miercuri ai același târg cu jumătate din oameni.</p></div>
+      <div class="pitem"><h3>24 și 31 decembrie</h3><p>Program scurt, de obicei până la 18:00. Pe 25 decembrie și 1 ianuarie multe chalet-uri deschid târziu sau deloc.</p></div>
+      <div class="pitem"><h3>Plata</h3><p>Cardul merge aproape peste tot, dar ia și 20 de euro numerar pentru garanțiile la pahar și pentru chalet-urile mici.</p></div>
+      <div class="pitem"><h3>Frigul</h3><p>Rar sub minus cinci grade, dar umed și cu vânt, ceea ce se simte mai rău. Mănuși, bocanci cu talpă groasă, nimic elegant.</p></div>
+      <div class="pitem"><h3>Cu copii</h3><p>Bruxelles are atelierul lui Moș Crăciun și o zonă de joacă la Bursă, miercuri după-amiaza și duminica. Gent are castelul Gravensteen.</p></div>
+      <div class="pitem"><h3>Verifică înainte</h3><p>Orele și prețurile se schimbă de la o ediție la alta. Site-urile oficiale ale celor cinci orașe sunt singura sursă pe care merită să te bazezi în ziua plecării.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== FINAL =================== -->
+<section class="section closing">
+  <div class="wrap">
+    <div class="reveal">
+      <h2 class="display">Sezonul e deschis acum.</h2>
+      <p>
+        Pe 30 decembrie, Liège închide primul. Pe 3 ianuarie se strâng și celelalte patru.
+        Până atunci, ai o țară de traversat și un pahar care trebuie returnat.
+      </p>
+
+      <dl class="count" id="count"></dl>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#orase">
+          Alege orașul de unde începi
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#mancare">Sau începe cu mâncarea</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>
+    Date pentru sezonul 2026 la 2027, verificate pe 1 decembrie 2026 din comunicările oficiale ale
+    organizatorilor: Plaisirs d'Hiver Bruxelles, Wintergloed Brugge, Gentse Winterfeesten,
+    Winter in Antwerpen și Village de Noël Liège. Prețurile sunt orientative.
+  </p>
+  <p>Pagină neoficială, făcută din entuziasm pentru vinul fiert.</p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var SVGNS = "http://www.w3.org/2000/svg";
+
+  /* ---------- utilitare ---------- */
+  function el(name, attrs, parent){
+    var n = document.createElementNS(SVGNS, name);
+    if (attrs) for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function rng(seed){
+    var s = seed;
+    return function(){ s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; };
+  }
+  function clamp01(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function outQuart(t){ return 1 - Math.pow(1 - t, 4); }
+  function outExpo(t){ return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t); }
+  function outCubic(t){ return 1 - Math.pow(1 - t, 3); }
+  function inOut(t){ return t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2; }
+  /* progres 0..1 pentru un segment din cronologie */
+  function seg(t, start, dur, ease){
+    var p = clamp01((t - start) / dur);
+    return ease ? ease(p) : p;
+  }
+
+  /* =========================================================
+     ZĂPADĂ
+     ========================================================= */
+  (function snow(){
+    if (reduce) return;
+    var host = document.getElementById("snow");
+    var r = rng(7);
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < 70; i++){
+      var f = document.createElement("div");
+      var size = 1.5 + r() * 3.2;
+      f.className = "flake";
+      f.style.left = (r() * 100) + "%";
+      f.style.width = size + "px";
+      f.style.height = size + "px";
+      f.style.opacity = (0.10 + r() * 0.32).toFixed(2);
+      f.style.setProperty("--dx", (r() * 14 - 7).toFixed(1) + "vw");
+      f.style.animationDuration = (11 + r() * 17).toFixed(1) + "s";
+      f.style.animationDelay = (-r() * 26).toFixed(1) + "s";
+      frag.appendChild(f);
+    }
+    host.appendChild(frag);
+  })();
+
+  /* =========================================================
+     SCENA 1: POMUL, VĂZUT DIN LATERAL
+     ========================================================= */
+  var CX = 500;
+  var TIERS = 7;
+  var introSvg = document.getElementById("intro-svg");
+
+  function tierGeom(i){
+    return {
+      baseY: 596 - i * 59,
+      halfW: 192 - i * 25,
+      height: 112
+    };
+  }
+
+  /* silueta unui rând de ramuri: festonată, nu triunghi */
+  function boughPath(g){
+    var b = g.baseY, w = g.halfW, apex = b - g.height;
+    var p = ["M", CX - w, b];
+    var steps = 3;
+    for (var s = 0; s < steps; s++){
+      var t0 = s / steps, t1 = (s + 1) / steps;
+      var x0 = CX - w * (1 - t0), x1 = CX - w * (1 - t1);
+      var y0 = b - g.height * t0 * 0.92, y1 = b - g.height * t1 * 0.92;
+      p.push("Q", (x0 + x1) / 2 - w * 0.07, y0 - 2, x1, y1);
+      if (s < steps - 1) p.push("L", x1 + w * 0.10, y1 + 11);
+    }
+    p.push("L", CX, apex);
+    for (var s2 = steps - 1; s2 >= 0; s2--){
+      var u1 = (s2 + 1) / steps, u0 = s2 / steps;
+      var X1 = CX + w * (1 - u1), X0 = CX + w * (1 - u0);
+      var Y1 = b - g.height * u1 * 0.92, Y0 = b - g.height * u0 * 0.92;
+      if (s2 < steps - 1) p.push("L", X1 - w * 0.10, Y1 + 11);
+      p.push("Q", (X0 + X1) / 2 + w * 0.07, Y0 - 2, X0, Y0);
+    }
+    p.push("Z");
+    return p.join(" ");
+  }
+
+  var cam = el("g", { id:"cam", style:"transform-box:view-box; transform-origin:500px 126px" }, introSvg);
+
+  /* sol */
+  var ground = el("g", { opacity:"0" }, cam);
+  el("ellipse", { cx:CX, cy:606, rx:470, ry:66, fill:"url(#g-ground)", opacity:"0.9" }, ground);
+  el("ellipse", { cx:CX, cy:604, rx:250, ry:30, fill:"url(#g-halo-wide)" }, ground);
+
+  /* aură caldă în spatele pomului, crește când se aprind becurile */
+  var auraEl = el("ellipse", { cx:CX, cy:400, rx:430, ry:330, fill:"url(#g-halo-wide)", opacity:"0" }, cam);
+
+  /* trunchi */
+  var trunkG = el("g", { style:"transform-box:view-box; transform-origin:" + CX + "px 600px" }, cam);
+  el("path", { d:"M" + (CX-15) + " 604 L" + (CX-11) + " 520 L" + (CX+11) + " 520 L" + (CX+15) + " 604 Z", fill:"url(#g-trunk)" }, trunkG);
+
+  /* rândurile de ramuri */
+  var boughs = [];
+  for (var i = 0; i < TIERS; i++){
+    var g = tierGeom(i);
+    var wrapG = el("g", {
+      style:"transform-box:view-box; transform-origin:" + CX + "px " + g.baseY + "px",
+      opacity:"0"
+    }, cam);
+    el("path", {
+      d: boughPath(g),
+      fill:"url(#g-bough)",
+      stroke:"oklch(0.56 0.10 156)",
+      "stroke-width":"0.75",
+      "stroke-opacity":"0.45"
+    }, wrapG);
+    boughs.push(wrapG);
+  }
+
+  /* beteală: trei fâșii care traversează pomul */
+  var tinsels = [];
+  [1, 3, 5].forEach(function(ti){
+    var g = tierGeom(ti);
+    var y = g.baseY - 18;
+    var w = g.halfW * 0.78;
+    var d = "M" + (CX - w) + " " + (y - 8) +
+            " Q" + (CX - w*0.35) + " " + (y + 26) + " " + CX + " " + (y + 4) +
+            " Q" + (CX + w*0.35) + " " + (y - 20) + " " + (CX + w) + " " + (y + 6);
+    var path = el("path", {
+      d:d, fill:"none", stroke:"url(#g-tinsel)",
+      "stroke-width":"6", "stroke-linecap":"round", opacity:"0.95"
+    }, cam);
+    var len = path.getTotalLength();
+    path.style.strokeDasharray = len;
+    path.style.strokeDashoffset = len;
+    tinsels.push({ path:path, len:len });
+  });
+
+  /* globuri */
+  var globeColors = ["var(--lamp)", "var(--copper)", "var(--ice)", "var(--lamp-mid)"];
+  var globes = [];
+  var gr = rng(42);
+  for (var ti2 = 0; ti2 < TIERS; ti2++){
+    var gg = tierGeom(ti2);
+    var count = Math.max(1, 4 - Math.floor(ti2 / 2));
+    for (var c = 0; c < count; c++){
+      var spread = gg.halfW * 0.62;
+      var x = CX - spread + (spread * 2) * ((c + 0.5 + (gr() - 0.5) * 0.5) / count);
+      var y = gg.baseY - 11 - gr() * 12;
+      var rad = 10.5 - ti2 * 0.7;
+      var col = globeColors[(ti2 + c) % globeColors.length];
+      var gGroup = el("g", { opacity:"0", style:"transform-box:view-box; transform-origin:" + x + "px " + y + "px" }, cam);
+      el("circle", { cx:x, cy:y, r:rad * 2.9, fill: col === "var(--ice)" ? "url(#g-halo-ice)" : "url(#g-halo-lamp)", opacity:"0.5" }, gGroup);
+      el("line", { x1:x, y1:y - rad - 5, x2:x, y2:y - rad, stroke:"oklch(0.62 0.03 90)", "stroke-width":"1.4" }, gGroup);
+      el("circle", { cx:x, cy:y, r:rad, fill:col }, gGroup);
+      el("circle", { cx:x - rad*0.33, cy:y - rad*0.36, r:rad*0.3, fill:"oklch(0.99 0.02 90)", opacity:"0.55" }, gGroup);
+      globes.push({ node:gGroup, y:y, delay:(ti2 * 2 + c) });
+    }
+  }
+  globes.sort(function(a,b){ return a.y - b.y; });
+
+  /* ghirlanda de becuri: un traseu în zigzag, becurile așezate pe el */
+  var lightPathD = (function(){
+    var p = ["M", CX, tierGeom(TIERS-1).baseY - 70];
+    for (var k = TIERS - 1; k >= 0; k--){
+      var g2 = tierGeom(k);
+      var w2 = g2.halfW * 0.74;
+      var yy = g2.baseY - 26;
+      var side = (k % 2 === 0) ? 1 : -1;
+      p.push("Q", CX + side * w2 * 0.75, yy - 26, CX + side * w2, yy - 4);
+      p.push("Q", CX + side * w2 * 0.4, yy + 24, CX - side * w2 * 0.15, yy + 12);
+    }
+    return p.join(" ");
+  })();
+  var lightPath = el("path", {
+    d:lightPathD, fill:"none",
+    stroke:"oklch(0.52 0.03 90)", "stroke-width":"1.5", "stroke-opacity":"0.6"
+  }, cam);
+  var lpLen = lightPath.getTotalLength();
+  lightPath.style.strokeDasharray = lpLen;
+  lightPath.style.strokeDashoffset = lpLen;
+
+  var bulbs = [];
+  var BULBS = 54;
+  var bulbLayer = el("g", {}, cam);
+  for (var bi = 0; bi < BULBS; bi++){
+    var pt = lightPath.getPointAtLength((bi + 0.5) / BULBS * lpLen);
+    var bg2 = el("g", { opacity:"0" }, bulbLayer);
+    el("circle", { cx:pt.x, cy:pt.y, r:14, fill:"url(#g-halo-lamp)" }, bg2);
+    el("circle", { cx:pt.x, cy:pt.y, r:2.7, fill:"oklch(0.95 0.12 86)" }, bg2);
+    bulbs.push({ node:bg2, at:(bi + 0.5) / BULBS });
+  }
+
+  /* steaua */
+  var apexY = tierGeom(TIERS-1).baseY - tierGeom(TIERS-1).height;
+  var starG = el("g", { opacity:"0", style:"transform-box:view-box; transform-origin:" + CX + "px " + apexY + "px" }, cam);
+  var starRays = el("g", { opacity:"0", style:"transform-box:view-box; transform-origin:" + CX + "px " + apexY + "px" }, starG);
+  el("circle", { cx:CX, cy:apexY, r:86, fill:"url(#g-halo-lamp)" }, starRays);
+  for (var a = 0; a < 12; a++){
+    var ang = (a / 12) * Math.PI * 2;
+    el("line", {
+      x1:CX + Math.cos(ang) * 22, y1:apexY + Math.sin(ang) * 22,
+      x2:CX + Math.cos(ang) * (a % 2 ? 46 : 72), y2:apexY + Math.sin(ang) * (a % 2 ? 46 : 72),
+      stroke:"oklch(0.92 0.13 82)", "stroke-width":"1.6", "stroke-opacity":"0.55", "stroke-linecap":"round"
+    }, starRays);
+  }
+  var starPts = (function(){
+    var out = [], R = 25, r2 = 10.5;
+    for (var s = 0; s < 10; s++){
+      var rr = s % 2 ? r2 : R;
+      var th = -Math.PI/2 + s * Math.PI/5;
+      out.push((CX + Math.cos(th)*rr).toFixed(2) + "," + (apexY + Math.sin(th)*rr).toFixed(2));
+    }
+    return out.join(" ");
+  })();
+  el("polygon", { points:starPts, fill:"oklch(0.93 0.13 84)" }, starG);
+  el("polygon", { points:starPts, fill:"none", stroke:"oklch(0.99 0.05 90)", "stroke-width":"1", opacity:"0.7" }, starG);
+
+  /* =========================================================
+     SCENA 2: TÂRGUL, VĂZUT DE SUS
+     ========================================================= */
+  function buildAerial(parent){
+    var A = { wheel:null, carousel:null, skaters:[], twinkle:[], root:null };
+    var root = el("g", {}, parent);
+    A.root = root;
+
+    var pr = rng(2026);
+
+    /* rame de clădiri în jurul pieței */
+    var blocks = el("g", { opacity:"0.95" }, root);
+    function roofRow(x, y, w, h, n, horizontal){
+      for (var k = 0; k < n; k++){
+        var jx = horizontal ? x + k * (w + 4) : x;
+        var jy = horizontal ? y : y + k * (h + 4);
+        var jw = horizontal ? w : w + pr() * 14;
+        var jh = horizontal ? h + pr() * 14 : h;
+        var g3 = el("g", {}, blocks);
+        el("rect", { x:jx, y:jy, width:jw, height:jh, rx:2, fill:"url(#g-roof)", stroke:"oklch(0.30 0.025 170)", "stroke-width":"0.8" }, g3);
+        if (horizontal)
+          el("line", { x1:jx, y1:jy + jh/2, x2:jx + jw, y2:jy + jh/2, stroke:"oklch(0.33 0.028 168)", "stroke-width":"0.9" }, g3);
+        else
+          el("line", { x1:jx + jw/2, y1:jy, x2:jx + jw/2, y2:jy + jh, stroke:"oklch(0.33 0.028 168)", "stroke-width":"0.9" }, g3);
+        /* câteva ferestre aprinse, ca să fie oraș, nu caroiaj */
+        var wn = Math.floor(pr() * 3);
+        for (var q2 = 0; q2 < wn; q2++){
+          el("rect", { x:jx + 6 + pr() * (jw - 14), y:jy + 6 + pr() * (jh - 14),
+            width:3, height:3, rx:0.6, fill:"oklch(0.78 0.10 78)",
+            opacity:(0.22 + pr() * 0.45).toFixed(2) }, g3);
+        }
+      }
+    }
+    roofRow(-40, -30, 86, 108, 14, true);
+    roofRow(-40, 622, 86, 112, 14, true);
+    roofRow(-36, 86, 104, 78, 7, false);
+    roofRow(934, 86, 104, 78, 7, false);
+
+    /* piața */
+    el("rect", { x:72, y:84, width:856, height:536, rx:12, fill:"url(#g-plaza)", stroke:"oklch(0.30 0.03 170)", "stroke-width":"1.2" }, root);
+    el("ellipse", { cx:500, cy:330, rx:300, ry:250, fill:"url(#g-halo-wide)", opacity:"0.85" }, root);
+
+    /* șiruri de chalet-uri, văzute de sus */
+    function stallRow(x0, y0, dx, dy, n, w, h){
+      for (var k = 0; k < n; k++){
+        var x = x0 + dx * k, y = y0 + dy * k;
+        var g4 = el("g", {}, root);
+        el("rect", { x:x, y:y, width:w, height:h, rx:2.5,
+          fill:"oklch(0.30 0.034 60)", stroke:"oklch(0.40 0.045 58)", "stroke-width":"0.9" }, g4);
+        el("line", { x1:x + 2, y1:y + h/2, x2:x + w - 2, y2:y + h/2,
+          stroke:"oklch(0.46 0.05 56)", "stroke-width":"1" }, g4);
+        var lx = x + w/2, ly = y + h + 5;
+        el("circle", { cx:lx, cy:ly, r:9, fill:"url(#g-halo-lamp)" }, g4);
+        var core = el("circle", { cx:lx, cy:ly, r:1.7, fill:"oklch(0.93 0.13 84)" }, g4);
+        A.twinkle.push(core);
+      }
+    }
+    stallRow(126, 150, 46, 0, 9, 38, 26);
+    stallRow(126, 520, 46, 0, 9, 38, 26);
+    stallRow(620, 150, 46, 0, 6, 38, 26);
+    stallRow(620, 520, 46, 0, 6, 38, 26);
+    stallRow(118, 232, 0, 42, 4, 30, 34);
+    stallRow(866, 232, 0, 42, 4, 30, 34);
+
+    /* patinoar */
+    var rink = el("g", {}, root);
+    el("rect", { x:150, y:300, width:210, height:150, rx:70,
+      fill:"oklch(0.42 0.04 205)", "fill-opacity":"0.42",
+      stroke:"oklch(0.72 0.055 200)", "stroke-width":"1.3", "stroke-opacity":"0.6" }, rink);
+    el("rect", { x:168, y:316, width:174, height:118, rx:56,
+      fill:"none", stroke:"oklch(0.86 0.06 198)", "stroke-width":"0.7", "stroke-opacity":"0.3" }, rink);
+    el("ellipse", { cx:255, cy:375, rx:150, ry:115, fill:"url(#g-halo-ice)", opacity:"0.5" }, rink);
+    for (var sk = 0; sk < 7; sk++){
+      var sd = el("circle", { cx:255, cy:375, r:2.6, fill:"oklch(0.96 0.02 200)", opacity:"0.9" }, rink);
+      A.skaters.push({ node:sd, phase:pr() * Math.PI * 2, rx:58 + pr() * 28, ry:36 + pr() * 20, spd:0.22 + pr() * 0.3 });
+    }
+
+    /* roata panoramică */
+    var wheelCx = 762, wheelCy = 375;
+    var wheel = el("g", { style:"transform-box:view-box; transform-origin:" + wheelCx + "px " + wheelCy + "px" }, root);
+    el("circle", { cx:wheelCx, cy:wheelCy, r:72, fill:"none", stroke:"oklch(0.46 0.05 70)", "stroke-width":"1.6" }, wheel);
+    el("circle", { cx:wheelCx, cy:wheelCy, r:46, fill:"none", stroke:"oklch(0.40 0.04 70)", "stroke-width":"1" }, wheel);
+    for (var sp = 0; sp < 16; sp++){
+      var th2 = (sp / 16) * Math.PI * 2;
+      el("line", { x1:wheelCx, y1:wheelCy,
+        x2:wheelCx + Math.cos(th2) * 72, y2:wheelCy + Math.sin(th2) * 72,
+        stroke:"oklch(0.42 0.045 70)", "stroke-width":"0.9" }, wheel);
+      var ccx = wheelCx + Math.cos(th2) * 72, ccy = wheelCy + Math.sin(th2) * 72;
+      el("circle", { cx:ccx, cy:ccy, r:7, fill:"url(#g-halo-lamp)" }, wheel);
+      el("circle", { cx:ccx, cy:ccy, r:2.4, fill:"oklch(0.90 0.13 80)" }, wheel);
+    }
+    el("circle", { cx:wheelCx, cy:wheelCy, r:4, fill:"oklch(0.60 0.07 70)" }, wheel);
+    A.wheel = wheel;
+
+    /* pomul central, de sus */
+    var treeTop = el("g", {}, root);
+    el("circle", { cx:500, cy:330, rx:0, r:150, fill:"url(#g-halo-wide)" }, treeTop);
+    [132, 104, 76, 50, 27].forEach(function(r3, idx){
+      el("circle", { cx:500, cy:330, r:r3,
+        fill:"oklch(" + (0.235 + idx * 0.038) + " " + (0.055 + idx * 0.008) + " 160)",
+        stroke:"oklch(0.47 0.085 157)", "stroke-width":"0.8", "stroke-opacity":"0.5" }, treeTop);
+    });
+    for (var ra = 0; ra < 24; ra++){
+      var th3 = (ra / 24) * Math.PI * 2;
+      el("line", { x1:500 + Math.cos(th3) * 20, y1:330 + Math.sin(th3) * 20,
+        x2:500 + Math.cos(th3) * 132, y2:330 + Math.sin(th3) * 132,
+        stroke:"oklch(0.30 0.05 160)", "stroke-width":"0.7", "stroke-opacity":"0.75" }, treeTop);
+    }
+    /* becuri pe pom, în spirală */
+    for (var sgi = 0; sgi < 46; sgi++){
+      var tt = sgi / 46;
+      var rr2 = 128 - tt * 100;
+      var aa = tt * Math.PI * 7.5;
+      var bx = 500 + Math.cos(aa) * rr2, by = 330 + Math.sin(aa) * rr2;
+      el("circle", { cx:bx, cy:by, r:7, fill:"url(#g-halo-lamp)" }, treeTop);
+      var c2 = el("circle", { cx:bx, cy:by, r:1.9, fill:"oklch(0.93 0.13 84)" }, treeTop);
+      A.twinkle.push(c2);
+    }
+    /* steaua, din vârf */
+    el("circle", { cx:500, cy:330, r:40, fill:"url(#g-halo-lamp)" }, treeTop);
+    var starPts2 = (function(){
+      var out = [], R = 20, r4 = 8.4;
+      for (var s = 0; s < 10; s++){
+        var rr3 = s % 2 ? r4 : R;
+        var th4 = -Math.PI/2 + s * Math.PI/5;
+        out.push((500 + Math.cos(th4)*rr3).toFixed(2) + "," + (330 + Math.sin(th4)*rr3).toFixed(2));
+      }
+      return out.join(" ");
+    })();
+    el("polygon", { points:starPts2, fill:"oklch(0.95 0.12 86)" }, treeTop);
+
+    /* carusel */
+    var carCx = 255, carCy = 196;
+    var carousel = el("g", { style:"transform-box:view-box; transform-origin:" + carCx + "px " + carCy + "px" }, root);
+    el("circle", { cx:carCx, cy:carCy, r:34, fill:"oklch(0.26 0.03 60)", stroke:"oklch(0.44 0.05 58)", "stroke-width":"1.1" }, carousel);
+    for (var cs = 0; cs < 10; cs++){
+      var cth = (cs / 10) * Math.PI * 2;
+      var ccx2 = carCx + Math.cos(cth) * 25, ccy2 = carCy + Math.sin(cth) * 25;
+      el("line", { x1:carCx, y1:carCy, x2:ccx2, y2:ccy2, stroke:"oklch(0.40 0.045 60)", "stroke-width":"0.7" }, carousel);
+      el("circle", { cx:ccx2, cy:ccy2, r:5, fill:"url(#g-halo-lamp)" }, carousel);
+      el("circle", { cx:ccx2, cy:ccy2, r:1.6, fill:"oklch(0.90 0.12 80)" }, carousel);
+    }
+    el("circle", { cx:carCx, cy:carCy, r:3, fill:"oklch(0.58 0.07 68)" }, carousel);
+    A.carousel = carousel;
+
+    /* tarabe răzlețe, ca să nu fie totul aliniat */
+    stallRow(600, 236, 44, 0, 3, 34, 24);
+    stallRow(606, 452, 44, 0, 3, 34, 24);
+    stallRow(292, 262, 42, 0, 2, 34, 24);
+
+    /* ghirlande între stâlpi */
+    function garland(x1, y1, x2, y2, sag){
+      var mx = (x1 + x2) / 2, my = (y1 + y2) / 2 + sag;
+      var p2 = el("path", { d:"M" + x1 + " " + y1 + " Q" + mx + " " + my + " " + x2 + " " + y2,
+        fill:"none", stroke:"oklch(0.38 0.03 80)", "stroke-width":"0.9", "stroke-opacity":"0.7" }, root);
+      var L = p2.getTotalLength();
+      for (var q = 1; q < 9; q++){
+        var pp = p2.getPointAtLength(q / 9 * L);
+        el("circle", { cx:pp.x, cy:pp.y, r:6, fill:"url(#g-halo-lamp)" }, root);
+        var c3 = el("circle", { cx:pp.x, cy:pp.y, r:1.5, fill:"oklch(0.91 0.12 82)" }, root);
+        A.twinkle.push(c3);
+      }
+    }
+    garland(110, 120, 330, 120, 26);
+    garland(330, 120, 560, 120, 26);
+    garland(560, 120, 790, 120, 26);
+    garland(110, 590, 330, 590, -26);
+    garland(330, 590, 560, 590, -26);
+    garland(560, 590, 790, 590, -26);
+    garland(96, 200, 96, 470, 0);
+    garland(908, 200, 908, 470, 0);
+
+    /* mulțime: puncte mici, calde */
+    for (var pk = 0; pk < 265; pk++){
+      var px, py, tries = 0;
+      do {
+        px = 100 + pr() * 800; py = 110 + pr() * 490;
+        tries++;
+      } while (tries < 6 && Math.hypot(px - 500, py - 330) < 140);
+      el("circle", { cx:px, cy:py, r:1.5 + pr() * 1.4,
+        fill:"oklch(0.72 0.035 80)", opacity:(0.22 + pr() * 0.4).toFixed(2) }, root);
+    }
+
+    return A;
+  }
+
+  /* pentru introducere, dezvăluit printr-un cerc care crește */
+  var clipDefs = el("defs", {}, introSvg);
+  var clipP = el("clipPath", { id:"reveal-clip" }, clipDefs);
+  var clipCircle = el("circle", { cx:500, cy:330, r:0 }, clipP);
+  var aerialIntroHost = el("g", { "clip-path":"url(#reveal-clip)", opacity:"0" }, introSvg);
+  var aerialIntro = buildAerial(aerialIntroHost);
+  var aerialHero = buildAerial(document.getElementById("hero-svg"));
+
+  /* =========================================================
+     MIȘCAREA CONTINUĂ (roată, patinatori, pâlpâire)
+     ========================================================= */
+  var scenes = [aerialIntro, aerialHero];
+  function ambient(now){
+    var t = now / 1000;
+    for (var s = 0; s < scenes.length; s++){
+      var A = scenes[s];
+      A.wheel.style.transform = "rotate(" + (t * 7) + "deg)";
+      if (A.carousel) A.carousel.style.transform = "rotate(" + (-t * 19) + "deg)";
+      for (var k = 0; k < A.skaters.length; k++){
+        var sk = A.skaters[k];
+        var ang = sk.phase + t * sk.spd;
+        sk.node.setAttribute("cx", 255 + Math.cos(ang) * sk.rx);
+        sk.node.setAttribute("cy", 375 + Math.sin(ang) * sk.ry);
+      }
+      for (var w = 0; w < A.twinkle.length; w += 1){
+        var o = 0.78 + 0.22 * Math.sin(t * 1.7 + w * 1.31);
+        A.twinkle[w].setAttribute("opacity", o.toFixed(2));
+      }
+    }
+  }
+
+  /* =========================================================
+     CRONOLOGIA INTRODUCERII
+     ========================================================= */
+  var T = {
+    ground:   [   0, 900],
+    trunk:    [ 500, 900],
+    boughs:   [1150, 2000],
+    globes:   [3050, 1650],
+    tinsel:   [4650, 1500],
+    lights:   [6150, 1500],
+    glow:     [6600, 1400],
+    rise:     [8150, 2100],
+    star:     [8450, 1100],
+    burst:    [9450, 1200],
+    aerial:   [10350, 2600],
+    end:      13100
+  };
+  var captions = [
+    [1150, "Se ridică pomul"],
+    [3050, "Globurile"],
+    [4650, "Beteala"],
+    [6150, "Luminile"],
+    [8450, "Steaua"],
+    [10500, "Și tot târgul, de sus"]
+  ];
+
+  var introEl = document.getElementById("intro");
+  var capEl = document.getElementById("intro-caption");
+  var skipBtn = document.getElementById("skip");
+  var startedAt = null;
+  var finished = false;
+  var curCap = -1;
+
+  function paint(t){
+    /* sol */
+    ground.setAttribute("opacity", seg(t, T.ground[0], T.ground[1], outCubic));
+
+    /* trunchi */
+    var tr = seg(t, T.trunk[0], T.trunk[1], outQuart);
+    trunkG.style.transform = "scaleY(" + tr.toFixed(4) + ")";
+
+    /* ramuri, de jos în sus */
+    for (var i = 0; i < boughs.length; i++){
+      var st = T.boughs[0] + i * (T.boughs[1] / (boughs.length + 1.6));
+      var p = seg(t, st, 760, outQuart);
+      boughs[i].setAttribute("opacity", Math.min(1, p * 1.5).toFixed(3));
+      boughs[i].style.transform = "scale(" + (0.42 + 0.58 * p).toFixed(4) + ")";
+    }
+
+    /* globuri: cad de sus, se opresc fără salt */
+    for (var g = 0; g < globes.length; g++){
+      var gstart = T.globes[0] + g * (T.globes[1] / (globes.length + 2));
+      var gp = seg(t, gstart, 620, outExpo);
+      globes[g].node.setAttribute("opacity", Math.min(1, gp * 2.2).toFixed(3));
+      var dy = -150 * (1 - gp);
+      globes[g].node.style.transform = "translateY(" + dy.toFixed(2) + "px) scale(" + (0.6 + 0.4 * gp).toFixed(3) + ")";
+    }
+
+    /* beteala, trasată */
+    for (var ts = 0; ts < tinsels.length; ts++){
+      var tp = seg(t, T.tinsel[0] + ts * 330, 1000, outQuart);
+      tinsels[ts].path.style.strokeDashoffset = (tinsels[ts].len * (1 - tp)).toFixed(1);
+    }
+
+    /* firul de becuri, apoi becurile se aprind pe rând */
+    var lp = seg(t, T.lights[0], 900, outQuart);
+    lightPath.style.strokeDashoffset = (lpLen * (1 - lp)).toFixed(1);
+    for (var b = 0; b < bulbs.length; b++){
+      var bstart = T.lights[0] + 260 + bulbs[b].at * 1000;
+      var bp = seg(t, bstart, 420, outCubic);
+      bulbs[b].node.setAttribute("opacity", bp.toFixed(3));
+    }
+
+    /* aura caldă */
+    auraEl.setAttribute("opacity", (seg(t, T.glow[0], T.glow[1], outCubic) * 0.95).toFixed(3));
+
+    /* steaua urcă la vârf */
+    var sp2 = seg(t, T.star[0], T.star[1], outExpo);
+    if (sp2 > 0){
+      starG.setAttribute("opacity", Math.min(1, sp2 * 2.4).toFixed(3));
+      starG.style.transform = "translateY(" + (260 * (1 - sp2)).toFixed(2) + "px) scale(" + (0.35 + 0.65 * sp2).toFixed(3) + ")";
+    }
+    var bp2 = seg(t, T.burst[0], T.burst[1], outExpo);
+    starRays.setAttribute("opacity", (bp2 * (1 - 0.25 * bp2)).toFixed(3));
+    starRays.style.transform = "scale(" + (0.5 + 0.75 * bp2).toFixed(3) + ")";
+
+    /* camera urcă */
+    var rp = seg(t, T.rise[0], T.rise[1], inOut);
+    var rp2 = seg(t, T.aerial[0], T.aerial[1] * 0.8, inOut);
+    var ty = 205 * rp - 52 * rp2;
+    var sc = 1 + 0.20 * rp - 0.64 * rp2;
+    cam.style.transform = "translateY(" + ty.toFixed(1) + "px) scale(" + sc.toFixed(4) + ")";
+    cam.setAttribute("opacity", (1 - 0.92 * clamp01((rp2 - 0.25) / 0.55)).toFixed(3));
+
+    /* târgul, dezvăluit de sus */
+    var ap = seg(t, T.aerial[0], T.aerial[1], outCubic);
+    if (ap > 0){
+      aerialIntroHost.setAttribute("opacity", Math.min(1, ap * 3).toFixed(3));
+      clipCircle.setAttribute("r", (ap * 1250).toFixed(0));
+      aerialIntro.root.style.transformBox = "view-box";
+      aerialIntro.root.style.transformOrigin = "500px 330px";
+      aerialIntro.root.style.transform =
+        "scale(" + (1.26 - 0.26 * ap).toFixed(4) + ") rotate(" + (-5 + 5 * ap).toFixed(2) + "deg)";
+    }
+
+    /* subtitlu */
+    var want = -1;
+    for (var cc = 0; cc < captions.length; cc++) if (t >= captions[cc][0]) want = cc;
+    if (want !== curCap){
+      curCap = want;
+      if (want >= 0){ capEl.textContent = captions[want][1]; capEl.classList.add("on"); }
+    }
+    if (t > T.end - 700) capEl.classList.remove("on");
+  }
+
+  function finish(){
+    if (finished) return;
+    finished = true;
+    document.documentElement.classList.remove("is-locked");
+    introEl.classList.add("is-gone");
+    capEl.classList.remove("on");
+    window.setTimeout(function(){
+      introEl.style.display = "none";
+      /* curăță scena laterală, nu mai e nevoie de ea */
+      if (cam.parentNode) cam.parentNode.removeChild(cam);
+      if (aerialIntroHost.parentNode) aerialIntroHost.parentNode.removeChild(aerialIntroHost);
+      scenes = [aerialHero];
+    }, 1000);
+  }
+
+  var running = true;
+  function frame(now){
+    if (startedAt === null) startedAt = now;
+    var t = now - startedAt;
+    if (running && !finished){
+      paint(t);
+      if (t >= T.end) finish();
+    }
+    ambient(now);
+    window.requestAnimationFrame(frame);
+  }
+
+  if (reduce){
+    /* fără animație: direct imaginea finală, o clipă, apoi pagina */
+    paint(T.end - 1);
+    finish();
+  } else {
+    document.documentElement.classList.add("is-locked");
+    window.scrollTo(0, 0);
+  }
+  window.requestAnimationFrame(frame);
+
+  skipBtn.addEventListener("click", finish);
+  document.addEventListener("keydown", function(e){
+    if (!finished && (e.key === "Escape" || e.key === "Enter" || e.key === " ")) finish();
+  });
+
+  /* =========================================================
+     CELE CINCI ORAȘE
+     ========================================================= */
+  var CITIES = [
+    {
+      key:"bruxelles",
+      city:"Bruxelles",
+      market:"Plaisirs d'Hiver",
+      time:"gara centrală",
+      sub:"27 noiembrie 2026 la 3 ianuarie 2027",
+      body:"Cel mai mare târg din Belgia, întins pe cinci piețe din centru: Grand-Place, Bursa, Sainte-Catherine, Marché aux Poissons și De Brouckère. Pe o seară faci tot traseul pe jos, iar gara e în mijlocul lui.",
+      points:[
+        "Spectacol de lumini și muzică pe fațada primăriei gotice",
+        "Roata de 55 de metri, 42 de cabine, 10 € adulții și 6 € copiii sub 12 ani",
+        "Patinoar și curling în place De Brouckère, 12:00 la 22:00",
+        "Nou în 2026: un sat basc și bearnez la place de la Bourse"
+      ],
+      meta:[
+        ["Chalet-uri","238"],
+        ["Program","12:00 la 22:00"],
+        ["24 și 31 dec","până la 18:00"],
+        ["Din Bruxelles","0 min, ești acolo"]
+      ]
+    },
+    {
+      key:"gent",
+      city:"Gent",
+      market:"Gentse Winterfeesten",
+      time:"26 min",
+      sub:"3 decembrie 2026 la 3 ianuarie 2027",
+      body:"Cel mai nocturn dintre cele cinci. Șapte piețe legate între ele în centrul medieval, între catedrala Sint-Baafs și Korenmarkt, iar în majoritatea serilor târgul ține până la miezul nopții.",
+      points:[
+        "Peste 150 de chalet-uri pe șapte piețe",
+        "Patinoar chiar sub Stadshal, acoperit, în mijlocul orașului",
+        "Castelul Gravensteen cu program propriu de iarnă, din 4 decembrie",
+        "Focuri de artificii pe 31 decembrie"
+      ],
+      meta:[
+        ["Chalet-uri","peste 150"],
+        ["Închide","miezul nopții"],
+        ["Durata","32 de zile la rând"],
+        ["Din Bruxelles","26 min cu trenul"]
+      ]
+    },
+    {
+      key:"bruges",
+      city:"Bruges",
+      market:"Wintergloed",
+      time:"60 min",
+      sub:"20 noiembrie 2026 la 3 ianuarie 2027",
+      body:"Cel mai frumos cadru și cel mai mic târg. Chalet-urile stau în Markt, la umbra turnului Belfort de 83 de metri, și în Simon Stevinplein. Luminile de pe canale rămân aprinse până în februarie.",
+      points:[
+        "Primul care se deschide din cele cinci, încă din 20 noiembrie",
+        "Patinoar în Koning Albert I-park, 9 € intrarea",
+        "Wintergloed continuă până pe 14 februarie 2027",
+        "Plimbare cu trăsura prin centrul medieval"
+      ],
+      meta:[
+        ["Piețe","Markt și Simon Stevinplein"],
+        ["Luni la joi","11:00 la 22:00"],
+        ["Vineri și sâmbătă","11:00 la 23:00"],
+        ["Din Bruxelles","aproximativ o oră"]
+      ]
+    },
+    {
+      key:"antwerpen",
+      city:"Antwerpen",
+      market:"Winter in Antwerpen",
+      time:"45 min",
+      sub:"4 decembrie 2026 la 3 ianuarie 2027",
+      body:"Orașul cel mai mare din Flandra își pune târgul în fața primăriei renascentiste și pe Groenplaats. Sezonul trecut a strâns un milion și jumătate de vizitatori, dintre care 120 de mii doar la focurile de Anul Nou.",
+      points:[
+        "Patinoar, roată panoramică și baruri de iarnă în centru",
+        "Târgul se întinde între Grote Markt, Groenplaats și Steenplein",
+        "Focuri de artificii de Anul Nou pe malul Scheldei",
+        "Cartierul diamantelor și muzeele sunt la câteva minute"
+      ],
+      meta:[
+        ["Vizitatori","1,5 milioane"],
+        ["Deschide","4 decembrie"],
+        ["Închide","3 ianuarie"],
+        ["Din Bruxelles","45 min cu trenul"]
+      ]
+    },
+    {
+      key:"liege",
+      city:"Liège",
+      market:"Village de Noël",
+      time:"60 min",
+      sub:"27 noiembrie la 30 decembrie 2026",
+      body:"Cel mai vechi târg de Crăciun din Belgia și, după organizatori, cel mai autentic. Nu e un rând de chalet-uri, e literalmente un sat construit pe două piețe, cu folclor valon, croustillons și peluri de ienupăr.",
+      points:[
+        "Aproximativ 200 de chalet-uri pe place Saint-Lambert și place du Marché",
+        "Patinoar în place de la Cathédrale, de la 8 € cu patine pentru două ore",
+        "Patinoarul rămâne deschis până pe 2 ianuarie 2027",
+        "Liège a fost Capitala Europeană a Crăciunului în 2018"
+      ],
+      meta:[
+        ["Chalet-uri","aproximativ 200"],
+        ["Intrarea","liberă"],
+        ["Închide primul","30 decembrie"],
+        ["Din Bruxelles","aproximativ o oră"]
+      ]
+    }
+  ];
+
+  var track = document.getElementById("rail-track");
+  var panel = document.getElementById("rail-panel");
+  var tabs = [];
+
+  CITIES.forEach(function(c, idx){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "stop";
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-selected", idx === 0 ? "true" : "false");
+    b.setAttribute("aria-controls", "rail-panel");
+    b.id = "tab-" + c.key;
+    b.tabIndex = idx === 0 ? 0 : -1;
+    b.innerHTML =
+      '<span class="stop-dot" aria-hidden="true"></span>' +
+      '<span class="stop-name">' + c.city + '</span>' +
+      '<span class="stop-time mono">' + c.time + '</span>';
+    b.addEventListener("click", function(){ select(idx); });
+    track.appendChild(b);
+    tabs.push(b);
+  });
+
+  function iconCheck(){
+    return '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">' +
+           '<path d="M2 8.5l3.5 3.5L14 3.5"/></svg>';
+  }
+
+  function select(idx){
+    var c = CITIES[idx];
+    tabs.forEach(function(t2, i2){
+      t2.setAttribute("aria-selected", i2 === idx ? "true" : "false");
+      t2.tabIndex = i2 === idx ? 0 : -1;
+    });
+    var html =
+      '<div>' +
+        '<h3>' + c.market + '</h3>' +
+        '<p class="rail-sub mono">' + c.city + ' &middot; ' + c.sub + '</p>' +
+        '<p class="rail-body">' + c.body + '</p>' +
+        '<ul class="rail-list">' +
+          c.points.map(function(p3){ return '<li>' + iconCheck() + '<span>' + p3 + '</span></li>'; }).join('') +
+        '</ul>' +
+      '</div>' +
+      '<dl class="rail-meta">' +
+        c.meta.map(function(m){ return '<div><dt>' + m[0] + '</dt><dd>' + m[1] + '</dd></div>'; }).join('') +
+      '</dl>';
+    panel.innerHTML = html;
+    panel.setAttribute("aria-labelledby", "tab-" + c.key);
+    if (!reduce){
+      panel.classList.remove("rail-fade");
+      void panel.offsetWidth;
+      panel.classList.add("rail-fade");
+    }
+  }
+
+  track.addEventListener("keydown", function(e){
+    var cur = tabs.findIndex(function(t3){ return t3.getAttribute("aria-selected") === "true"; });
+    var next = null;
+    if (e.key === "ArrowRight") next = (cur + 1) % tabs.length;
+    if (e.key === "ArrowLeft") next = (cur - 1 + tabs.length) % tabs.length;
+    if (e.key === "Home") next = 0;
+    if (e.key === "End") next = tabs.length - 1;
+    if (next !== null){ e.preventDefault(); select(next); tabs[next].focus(); }
+  });
+
+  panel.setAttribute("role", "tabpanel");
+  panel.tabIndex = 0;
+  select(0);
+
+  /* =========================================================
+     ZILELE RĂMASE
+     ========================================================= */
+  (function dates(){
+    var now = new Date();
+    var open = new Date(2026, 10, 20);   /* 20 noiembrie 2026, Bruges */
+    var close = new Date(2027, 0, 3);    /* 3 ianuarie 2027 */
+    var liege = new Date(2026, 11, 30);  /* 30 decembrie 2026 */
+    var day = 86400000;
+    var total = Math.round((close - open) / day) + 1;
+    var elapsed = Math.floor((now - open) / day) + 1;
+    var left = Math.max(0, Math.ceil((close - now) / day));
+    var leftLiege = Math.max(0, Math.ceil((liege - now) / day));
+
+    var box = document.getElementById("count");
+    var rows = [
+      [left, left === 1 ? "zi rămasă din sezon" : "zile rămase din sezon"],
+      [leftLiege, "zile până închide Liège"],
+      [Math.max(1, Math.min(total, elapsed)) + " / " + total, "ziua din sezon"],
+      ["5", "orașe, un singur bilet"]
+    ];
+    box.innerHTML = rows.map(function(r){
+      return '<div><b class="tnum">' + r[0] + '</b><span>' + r[1] + '</span></div>';
+    }).join('');
+
+    var line = document.getElementById("live-line");
+    if (now >= open && now <= close){
+      line.textContent = "Deschis acum · ziua " + Math.max(1, elapsed) + " din " + total;
+    } else if (now < open){
+      line.textContent = "Se deschide pe 20 noiembrie 2026";
+    } else {
+      line.textContent = "Sezonul 2026 la 2027 s-a încheiat";
+    }
+  })();
+
+  /* =========================================================
+     APARIȚII LA SCROLL
+     ========================================================= */
+  (function reveals(){
+    var items = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+    if (reduce || !("IntersectionObserver" in window)) return;
+    document.documentElement.classList.add("js-reveal");
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { rootMargin:"0px 0px -8% 0px", threshold:0.08 });
+    items.forEach(function(it){ io.observe(it); });
+    /* plasă de siguranță: dacă ceva nu se declanșează, totul rămâne vizibil */
+    window.setTimeout(function(){ items.forEach(function(it){ it.classList.add("in"); }); }, 3500);
+  })();
+
+  /* =========================================================
+     NAVIGAȚIE LA SCROLL
+     ========================================================= */
+  (function navScroll(){
+    var nav = document.getElementById("nav");
+    var last = -1;
+    function onScroll(){
+      var y = window.scrollY > 40 ? 1 : 0;
+      if (y !== last){ last = y; nav.classList.toggle("scrolled", !!y); }
+    }
+    window.addEventListener("scroll", onScroll, { passive:true });
+    onScroll();
+  })();
+
+})();
+</script>
+</body>
+</html>
